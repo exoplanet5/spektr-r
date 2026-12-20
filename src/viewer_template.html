@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spektr-R tumbling state · 2026-12-19</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#101418; --panel:#05070a; --line:#2a323c; --fg:#e8eaed; --dim:#9aa4ae; --acc:#4fc3f7; --sun:#ffd54f; --warn:#ff8a80; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--fg); font-family: Menlo, Consolas, monospace; font-size:13px; }
+  header { padding:14px 18px 6px; }
+  header h1 { margin:0; font-size:17px; font-weight:700; color:#cfd6dd; }
+  header p { margin:4px 0 0; color:var(--dim); font-size:12px; }
+  main { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:12px; padding:8px 18px 4px; align-items:start; }
+  @media (max-width: 1000px) { main { grid-template-columns: 1fr; } }
+  .box { background:var(--panel); border:1px solid var(--line); border-radius:4px; position:relative; }
+  canvas { display:block; width:100%; }
+  #view { height:700px; cursor:grab; }
+  #lc { height:300px; }
+  #strip { height:96px; cursor:pointer; }
+  .hud { position:absolute; left:10px; top:8px; color:var(--dim); font-size:11.5px; line-height:1.55; pointer-events:none;
+         text-shadow:0 0 3px #000, 0 0 3px #000; white-space:pre; }
+  .hud b { color:var(--fg); font-weight:400; }
+  .controls { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; padding:8px 18px 2px; }
+  button, select { background:#161c22; color:var(--fg); border:1px solid var(--line); border-radius:3px; padding:5px 10px;
+                   font-family:inherit; font-size:12px; cursor:pointer; }
+  button:hover, select:hover { border-color:var(--acc); }
+  button.on { border-color:var(--acc); color:var(--acc); }
+  label { color:var(--dim); font-size:12px; }
+  input[type=range] { accent-color: var(--acc); width:300px; }
+  .right { display:grid; gap:12px; align-content:start; }
+  table { border-collapse:collapse; width:100%; font-size:12px; }
+  td { padding:3px 10px; border-bottom:1px solid #1b222a; color:var(--dim); }
+  td:last-child { color:var(--fg); text-align:right; }
+  .cap { padding:6px 10px 2px; color:var(--dim); font-size:11.5px; }
+  footer { padding:4px 18px 16px; color:var(--dim); font-size:10.5px; text-align:right; }
+  .note { padding:2px 18px 8px; color:var(--dim); font-size:11.5px; max-width:1500px; line-height:1.5; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Spektr-R (RadioAstron) 2011-037A · tumbling state on 2026-12-19</h1>
+  <p id="sub"></p>
+</header>
+<div class="controls">
+  <button id="play" class="on">pause</button>
+  <label>speed <select id="speed"><option value="1">1× real time</option><option value="5">5×</option><option value="20" selected>20×</option><option value="60">60×</option><option value="200">200×</option></select></label>
+  <label>view <select id="cam"><option value="obs" selected>from P13 (north up, east left)</option><option value="sun">from the Sun</option><option value="L">along the angular momentum</option><option value="free">free (drag)</option></select></label>
+  <button id="bAxes" class="on">axes</button>
+  <button id="bBody">hold the body still</button>
+  <label>time <input id="seek" type="range" min="0" max="1" step="0.0001" value="0"></label>
+  <span id="clock" style="color:var(--fg)"></span>
+</div>
+<main>
+  <div class="box">
+    <canvas id="view"></canvas>
+    <div class="hud" id="hud"></div>
+  </div>
+  <div class="right">
+    <div class="box"><div class="cap">light curve around the cursor · dots: 20 s exposures (bar = exposure) · line: model, unsmeared · circles: model through the exposures</div><canvas id="lc"></canvas></div>
+    <div class="box"><div class="cap">whole session · click to move the cursor</div><canvas id="strip"></canvas></div>
+    <div class="box"><table id="tab"></table></div>
+  </div>
+</main>
+<div class="note" id="note"></div>
+<footer>Illustration: Mickey · model: faceted Lambert body, torque-free rotation</footer>
+<script>
+const DATA = /*DATA*/;
+// ---------------------------------------------------------------- small vector helpers
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const norm=a=>{const n=Math.hypot(a[0],a[1],a[2]);return [a[0]/n,a[1]/n,a[2]/n];};
+const add=(a,b,s=1)=>[a[0]+s*b[0],a[1]+s*b[1],a[2]+s*b[2]];
+const mulMV=(M,v)=>[M[0]*v[0]+M[1]*v[1]+M[2]*v[2],M[3]*v[0]+M[4]*v[1]+M[5]*v[2],M[6]*v[0]+M[7]*v[1]+M[8]*v[2]];
+const mulMM=(A,B)=>{const C=new Array(9);for(let i=0;i<3;i++)for(let j=0;j<3;j++)C[3*i+j]=A[3*i]*B[j]+A[3*i+1]*B[3+j]+A[3*i+2]*B[6+j];return C;};
+const transp=M=>[M[0],M[3],M[6],M[1],M[4],M[7],M[2],M[5],M[8]];
+function quatToM(q){const a=q[0],b=q[1],c=q[2],d=q[3];
+  return [a*a+b*b-c*c-d*d,2*(b*c-a*d),2*(b*d+a*c),2*(b*c+a*d),a*a-b*b+c*c-d*d,2*(c*d-a*b),2*(b*d-a*c),2*(c*d+a*b),a*a-b*b-c*c+d*d];}
+
+// ---------------------------------------------------------------- attitude: torque-free rigid body, RK4 (as src/tumble.py)
+const A=DATA.att, I=A.I, DT=0.25, STEP=0.5;
+function deriv(q,w){
+  return [[0.5*(-q[1]*w[0]-q[2]*w[1]-q[3]*w[2]),0.5*(q[0]*w[0]+q[2]*w[2]-q[3]*w[1]),0.5*(q[0]*w[1]-q[1]*w[2]+q[3]*w[0]),0.5*(q[0]*w[2]+q[1]*w[1]-q[2]*w[0])],
+          [(I[1]-I[2])/I[0]*w[1]*w[2],(I[2]-I[0])/I[1]*w[2]*w[0],(I[0]-I[1])/I[2]*w[0]*w[1]]];}
+const TSPAN=DATA.tmax+40, NQ=Math.ceil(TSPAN/STEP)+1;
+const QT=new Float64Array(NQ*4), WT=new Float64Array(NQ*3);
+(function integrate(){
+  let q=A.q0.slice(), w=A.w0.slice();
+  const ax=(a,b,s)=>a.map((v,i)=>v+s*b[i]);
+  for(let k=0;k<NQ;k++){
+    QT.set(q,4*k); WT.set(w,3*k);
+    for(let s=0;s<STEP/DT;s++){
+      const [k1q,k1w]=deriv(q,w), [k2q,k2w]=deriv(ax(q,k1q,DT/2),ax(w,k1w,DT/2)), [k3q,k3w]=deriv(ax(q,k2q,DT/2),ax(w,k2w,DT/2)), [k4q,k4w]=deriv(ax(q,k3q,DT),ax(w,k3w,DT));
+      q=q.map((v,i)=>v+DT/6*(k1q[i]+2*k2q[i]+2*k3q[i]+k4q[i]));
+      w=w.map((v,i)=>v+DT/6*(k1w[i]+2*k2w[i]+2*k3w[i]+k4w[i]));
+      const n=Math.hypot(q[0],q[1],q[2],q[3]); q=q.map(v=>v/n);
+    }
+  }
+})();
+// model clock = t + T0 (seconds after the first mid-exposure, light-time corrected, plus the 15 s lead of the fit)
+function bodyToInertial(t){
+  const u=Math.min(Math.max((t+A.T0)/STEP,0),NQ-1.001), k=Math.floor(u), f=u-k;
+  let q=[0,0,0,0]; for(let i=0;i<4;i++) q[i]=QT[4*k+i]*(1-f)+QT[4*k+4+i]*f;
+  const n=Math.hypot(...q); q=q.map(v=>v/n);
+  return mulMM(quatToM(q), transp(A.B));           // principal -> inertial, times geometric -> principal
+}
+function omegaBody(t){ const k=Math.min(Math.max(Math.round((t+A.T0)/STEP),0),NQ-1); return mulMV(A.B,[WT[3*k],WT[3*k+1],WT[3*k+2]]); }
+
+// ---------------------------------------------------------------- body mesh (dimensions as src/tumble.py)
+const G=DATA.geom, quads=[], lines=[];
+function quad(p,kind){ const n=norm(cross(add(p[1],p[0],-1),add(p[3],p[0],-1))); quads.push({p,n,kind}); }
+(function build(){
+  const NR=8, NS=36, f=G.F_DISH, R=G.R_DISH;
+  const pt=(r,ph)=>[r*r/(4*f), r*Math.cos(ph), r*Math.sin(ph)];
+  for(let i=0;i<NR;i++){ const r0=R*i/NR, r1=R*(i+1)/NR;
+    for(let k=0;k<NS;k++){ const a=2*Math.PI*k/NS, b=2*Math.PI*(k+1)/NS;
+      quad([pt(r0,a),pt(r1,a),pt(r1,b),pt(r0,b)], r1<=G.R_MIRROR+1e-6 ? 'mirror' : 'dish'); } }   // normal to +X (front)
+  function prism(rad,x0,x1,ns,kind,rot){
+    const ring=x=>Array.from({length:ns},(_,k)=>{const a=2*Math.PI*(k+rot)/ns; return [x,rad*Math.cos(a),rad*Math.sin(a)];});
+    const a=ring(x0), b=ring(x1);
+    for(let k=0;k<ns;k++){ const j=(k+1)%ns; quad([a[k],b[k],b[j],a[j]],kind); }
+    for(let k=1;k<ns-1;k++){ quad([a[0],a[k],a[k+1],a[k+1]],kind); quad([b[0],b[k+1],b[k],b[k]],kind); }
+  }
+  prism(G.BUS_R,G.BUS_X0,G.BUS_X1,6,'bus',0);
+  prism(G.FOC_R,G.FOC_X0,G.FOC_X1,8,'bus',0.5);
+  const d=G.delta*Math.PI/180, n=[Math.cos(d),0,Math.sin(d)], t=[-Math.sin(d),0,Math.cos(d)];
+  for(const sy of [1,-1]) for(let k=0;k<6;k++){
+    const y0=sy*(G.PAN_Y0+(G.PAN_Y1-G.PAN_Y0)*k/6), y1=sy*(G.PAN_Y0+(G.PAN_Y1-G.PAN_Y0)*(k+1)/6), w=G.PAN_W/2;
+    const c0=[G.PAN_X,y0,0], c1=[G.PAN_X,y1,0];
+    let p=[add(c0,t,-w),add(c0,t,w),add(c1,t,w),add(c1,t,-w)];
+    if(dot(norm(cross(add(p[1],p[0],-1),add(p[3],p[0],-1))),n)<0) p=[p[0],p[3],p[2],p[1]];
+    quad(p,'panel');
+  }
+  for(const sy of [1,-1]) lines.push([[G.PAN_X,sy*G.BUS_R*0.8,0],[G.PAN_X,sy*G.PAN_Y0,0]]);
+  for(let k=0;k<6;k++){ const a=2*Math.PI*(k+0.5)/6, r=3.4; lines.push([[r*r/(4*f),r*Math.cos(a),r*Math.sin(a)],[G.FOC_X0,G.FOC_R*Math.cos(a),G.FOC_R*Math.sin(a)]]); }
+})();
+// two-sided materials: [front rgb, back rgb, albedo front, albedo back]
+const alb=DATA.albedo;
+const MAT={dish:{f:[150,160,172],b:[214,186,120],af:alb[0],ab:alb[1]}, mirror:{f:[205,214,226],b:[214,186,120],af:alb[0],ab:alb[1]},
+           bus:{f:[176,152,104],b:[176,152,104],af:alb[2],ab:alb[2]}, panel:{f:[70,110,190],b:[150,150,150],af:alb[3],ab:alb[4]}};
+
+// ---------------------------------------------------------------- state
+const S0=DATA.sun, O0=DATA.obs;                      // unit vectors object -> Sun, object -> observer (ICRF, session mean)
+const Hb=norm(add(S0,O0)), Lin=A.L;
+let t=0, playing=true, showAxes=true, holdBody=false, freeRot=[1,0,0,0,1,0,0,0,1], last=performance.now();
+const $=id=>document.getElementById(id);
+$('sub').textContent=DATA.subtitle;
+$('note').textContent=DATA.note;
+function camBasis(){
+  const mode=$('cam').value;
+  let l;                                             // unit vector from the object towards the camera
+  if(mode==='obs') l=O0; else if(mode==='sun') l=S0; else if(mode==='L') l=Lin; else l=O0;
+  const z=[0,0,1];
+  let east=cross(z,[-l[0],-l[1],-l[2]]); if(Math.hypot(...east)<1e-6) east=[1,0,0]; east=norm(east);
+  const north=norm(cross([-l[0],-l[1],-l[2]],east));
+  let M=[-east[0],-east[1],-east[2], north[0],north[1],north[2], l[0],l[1],l[2]];   // rows: screen x (east to the left), y (north up), depth
+  if(mode==='free') M=mulMM(freeRot,M);
+  return M;
+}
+// drag to rotate in free mode
+(function(){ const c=$('view'); let down=null;
+  c.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]; c.setPointerCapture(e.pointerId); if($('cam').value!=='free'){ freeRot=[1,0,0,0,1,0,0,0,1]; $('cam').value='free'; }});
+  c.addEventListener('pointermove',e=>{ if(!down) return; const dx=(e.clientX-down[0])*0.008, dy=(e.clientY-down[1])*0.008; down=[e.clientX,e.clientY];
+    const cy=Math.cos(dx), sy=Math.sin(dx), cx=Math.cos(dy), sx=Math.sin(dy);
+    freeRot=mulMM(mulMM([1,0,0,0,cx,-sx,0,sx,cx],[cy,0,sy,0,1,0,-sy,0,cy]),freeRot); });
+  c.addEventListener('pointerup',()=>down=null);
+})();
+
+function fit(c){ const r=c.getBoundingClientRect(), d=window.devicePixelRatio||1; if(c.width!==Math.round(r.width*d)||c.height!==Math.round(r.height*d)){c.width=Math.round(r.width*d);c.height=Math.round(r.height*d);} const x=c.getContext('2d'); x.setTransform(d,0,0,d,0,0); return [x,r.width,r.height]; }
+
+function drawView(){
+  const [g,W,H]=fit($('view')); g.fillStyle='#05070a'; g.fillRect(0,0,W,H);
+  const R=holdBody?bodyToInertial(0):bodyToInertial(t), C=camBasis(), M=mulMM(C,R);
+  const sc=Math.min(W,H)/15.5, cx=W/2, cy=H/2+10;
+  const P=v=>{const u=mulMV(M,[v[0]-1.2,v[1],v[2]]); return [cx+sc*u[0], cy-sc*u[1], u[2]];};
+  const sb=mulMV(transp(R),S0), ob=mulMV(transp(R),O0), cam=mulMV(transp(R),[C[6],C[7],C[8]]);
+  const items=[];
+  for(const q of quads){
+    const pp=q.p.map(P), z=(pp[0][2]+pp[1][2]+pp[2][2]+pp[3][2])/4;
+    const facing=dot(q.n,cam)>0, m=MAT[q.kind], nn=facing?q.n:[-q.n[0],-q.n[1],-q.n[2]];
+    const lit=Math.max(0,dot(nn,sb));
+    let col=(facing?m.f:m.b).map(v=>v*(0.10+0.90*lit));
+    if(q.kind==='mirror'&&facing){ const h=Math.max(0,dot(nn,norm(add(sb,cam)))); col=col.map(v=>Math.min(255,v+255*Math.pow(h,60))); }
+    items.push({z,pp,col});
+  }
+  items.sort((a,b)=>a.z-b.z);
+  for(const it of items){ g.beginPath(); g.moveTo(it.pp[0][0],it.pp[0][1]); for(let i=1;i<4;i++) g.lineTo(it.pp[i][0],it.pp[i][1]); g.closePath();
+    g.fillStyle=`rgb(${it.col[0]|0},${it.col[1]|0},${it.col[2]|0})`; g.fill(); g.strokeStyle='rgba(0,0,0,0.25)'; g.lineWidth=0.5; g.stroke(); }
+  g.strokeStyle='rgba(200,206,214,0.7)'; g.lineWidth=1;
+  for(const ln of lines){ const a=P(ln[0]), b=P(ln[1]); g.beginPath(); g.moveTo(a[0],a[1]); g.lineTo(b[0],b[1]); g.stroke(); }
+  // inertial arrows
+  const arrow=(v,len,col,lab,dash)=>{ const u=mulMV(C,v); const x=cx+sc*len*u[0], y=cy-sc*len*u[1];
+    g.strokeStyle=col; g.fillStyle=col; g.lineWidth=1.4; g.setLineDash(dash||[]); g.beginPath(); g.moveTo(cx,cy); g.lineTo(x,y); g.stroke(); g.setLineDash([]);
+    g.beginPath(); g.arc(x,y,2.6,0,7); g.fill(); g.font='11.5px Menlo'; g.fillText(lab+(Math.abs(u[2])>0.95?(u[2]>0?' (toward you)':' (away)'):''),x+6,y-5); };
+  arrow(S0,6.6,'#ffd54f','Sun');
+  if($('cam').value!=='obs') arrow(O0,6.6,'#4fc3f7','P13');
+  arrow(Lin,6.0,'#ff8a80','angular momentum',[5,4]);
+  if(showAxes){ const bx=(v,lab,col)=>{ const u=mulMV(M,v), x=cx+sc*5.6*u[0], y=cy-sc*5.6*u[1]; g.strokeStyle=col; g.fillStyle=col; g.lineWidth=1; g.setLineDash([2,3]); g.beginPath(); g.moveTo(cx,cy); g.lineTo(x,y); g.stroke(); g.setLineDash([]); g.font='11px Menlo'; g.fillText(lab,x+4,y+4); };
+    bx([1,0,0],'+X dish axis','#a5d6a7'); bx([0,1,0],'+Y wings','#ce93d8'); bx([0,0,1],'+Z','#80cbc4'); }
+  // readout
+  const ang=(a,b)=>(Math.acos(Math.max(-1,Math.min(1,dot(a,b))))*180/Math.PI);
+  const Rn=bodyToInertial(t), Lb=mulMV(transp(Rn),Lin), w=omegaBody(t), wn=Math.hypot(...w);
+  const hb=mulMV(transp(Rn),Hb);
+  $('hud').innerHTML=`dish axis ∧ Sun      <b>${ang(mulMV(Rn,[1,0,0]),S0).toFixed(1)}°</b>\ndish axis ∧ P13      <b>${ang(mulMV(Rn,[1,0,0]),O0).toFixed(1)}°</b>\ndish axis ∧ bisector <b>${ang([1,0,0],hb).toFixed(1)}°</b>\nspin axis ∧ ang. mom. <b>${ang(norm(w),Lb).toFixed(2)}°</b>\nturn rate            <b>${(wn*180/Math.PI).toFixed(3)}°/s</b>`;
+}
+
+const LC=DATA.lc, MOD=DATA.model;                    // observed: t, mag, kind(0 smooth,1 flash,2 rejected), model at obs; MOD: t0, dt, mag[]
+function modelMag(tt){ const u=(tt-MOD.t0)/MOD.dt, k=Math.floor(u); if(k<0||k>=MOD.mag.length-1) return NaN; const f=u-k; return MOD.mag[k]*(1-f)+MOD.mag[k+1]*f; }
+function drawLC(){
+  const [g,W,H]=fit($('lc')); g.fillStyle='#05070a'; g.fillRect(0,0,W,H);
+  const half=2.6*A.P1, x0=t-half, x1=t+half, m0=13.1, m1=17.3, L=46, Rr=10, T=8, B=26;
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-Rr), Y=m=>T+(m-m0)/(m1-m0)*(H-T-B);
+  g.strokeStyle='rgba(255,255,255,0.08)'; g.fillStyle='#9aa4ae'; g.font='10.5px Menlo'; g.lineWidth=1;
+  for(let m=14;m<=17;m++){ g.beginPath(); g.moveTo(L,Y(m)); g.lineTo(W-Rr,Y(m)); g.stroke(); g.fillText(m.toFixed(0),L-28,Y(m)+4); }
+  const st=60; for(let v=Math.ceil(x0/st)*st; v<x1; v+=st){ g.beginPath(); g.moveTo(X(v),T); g.lineTo(X(v),H-B); g.stroke(); g.fillText((v/60).toFixed(0)+' min',X(v)-14,H-9); }
+  g.strokeStyle='#ff8a80'; g.lineWidth=1.2; g.beginPath(); let pen=false;
+  for(let v=x0; v<=x1; v+=MOD.dt){ const m=modelMag(v); if(isNaN(m)){pen=false;continue;} const px=X(v), py=Y(Math.min(m,m1+1)); if(pen) g.lineTo(px,py); else {g.moveTo(px,py); pen=true;} }
+  g.stroke();
+  for(let i=0;i<LC.t.length;i++){ const v=LC.t[i]; if(v<x0-12||v>x1+12) continue;
+    const col=LC.kind[i]===0?'#4fc3f7':(LC.kind[i]===1?'#ffd54f':'#5d6770');
+    g.strokeStyle=col; g.lineWidth=1; g.beginPath(); g.moveTo(X(v-10),Y(LC.mag[i])); g.lineTo(X(v+10),Y(LC.mag[i])); g.stroke();
+    g.fillStyle=col; g.beginPath(); g.arc(X(v),Y(LC.mag[i]),3,0,7); g.fill();
+    if(LC.kind[i]!==2){ g.strokeStyle='#ffffff'; g.lineWidth=0.9; g.beginPath(); g.arc(X(v),Y(LC.mmod[i]),4.5,0,7); g.stroke(); } }
+  g.strokeStyle='#e8eaed'; g.setLineDash([3,3]); g.beginPath(); g.moveTo(X(t),T); g.lineTo(X(t),H-B); g.stroke(); g.setLineDash([]);
+  g.fillStyle='#e8eaed'; g.beginPath(); g.arc(X(t),Y(Math.min(modelMag(t)||15,m1)),3.5,0,7); g.fill();
+}
+function drawStrip(){
+  const [g,W,H]=fit($('strip')); g.fillStyle='#05070a'; g.fillRect(0,0,W,H);
+  const L=10, Rr=10, X=v=>L+v/DATA.tmax*(W-L-Rr), Y=m=>6+(m-13.2)/(16.8-13.2)*(H-22);
+  for(let i=0;i<LC.t.length;i++){ g.fillStyle=LC.kind[i]===0?'rgba(79,195,247,0.8)':(LC.kind[i]===1?'#ffd54f':'#5d6770'); g.fillRect(X(LC.t[i])-0.8,Y(LC.mag[i])-0.8,1.8,1.8); }
+  g.fillStyle='#9aa4ae'; g.font='10px Menlo'; for(let m=0;m<=DATA.tmax/60;m+=20) g.fillText(m+' min',X(m*60)-10,H-4);
+  g.strokeStyle='#e8eaed'; g.lineWidth=1; g.beginPath(); g.moveTo(X(t),2); g.lineTo(X(t),H-14); g.stroke();
+  g.fillStyle='rgba(232,234,237,0.10)'; g.fillRect(X(t-2.6*A.P1),2,X(2*2.6*A.P1)-X(0),H-16);
+}
+function table(){
+  const rows=DATA.table.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join(''); $('tab').innerHTML=rows;
+}
+function clock(){
+  const ms=Date.parse(DATA.utc0)+t*1000, d=new Date(ms);
+  $('clock').textContent=d.toISOString().slice(11,19)+' UTC · rotation '+(((t/A.P1)%1+1)%1).toFixed(2)+' · wobble '+(((t/A.P2)%1+1)%1).toFixed(2);
+  $('seek').value=t/DATA.tmax;
+}
+function frame(now){
+  const dt=Math.min(0.1,(now-last)/1000); last=now;
+  if(playing){ t+=dt*parseFloat($('speed').value); if(t>DATA.tmax) t=0; }
+  drawView(); drawLC(); drawStrip(); clock();
+  requestAnimationFrame(frame);
+}
+$('play').onclick=()=>{ playing=!playing; $('play').textContent=playing?'pause':'play'; $('play').classList.toggle('on',playing); };
+$('bAxes').onclick=()=>{ showAxes=!showAxes; $('bAxes').classList.toggle('on',showAxes); };
+$('bBody').onclick=()=>{ holdBody=!holdBody; $('bBody').classList.toggle('on',holdBody); };
+$('seek').oninput=e=>{ t=parseFloat(e.target.value)*DATA.tmax; };
+$('strip').onclick=e=>{ const r=$('strip').getBoundingClientRect(); t=Math.max(0,Math.min(DATA.tmax,(e.clientX-r.left-10)/(r.width-20)*DATA.tmax)); };
+table(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+covariance scale 1.29; variant rms at epoch: 0.34 km, 1.98 mm/s; MC 1-sigma: 0.37 km, 2.26 mm/s; AMR 0.01686 x (1 +- 0.1)
+305 orbits x 100 yr in 69 s
+  earth reentry   163 of 305 (53.4 %)   first 2029-07-15, median after 5.6 yr
+  escape          131 of 305 (43.0 %)   first 2030-06-14, median after 13.1 yr
+  moon impact       9 of 305 (3.0 %)   first 2031-03-07, median after 11.3 yr
+  none              2 of 305 (0.7 %)
+nominal: escape 2035-11-24

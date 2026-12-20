@@ -1,0 +1,4 @@
+linked: A1, EGM96 8x8          chi2  77775.7/604  rms  8.79"  A [e-12] [68.74  0.    0.  ]  AMR 0.01507 ± 0.00002  nfev 19
+   rms Jan 11.15"  Nov-Dec 7.94"  1350 s
+linked: A1, no shadow          chi2  50012.2/604  rms  6.99"  A [e-12] [70.55  0.    0.  ]  AMR 0.01547 ± 0.00002  nfev 12
+   rms Jan 9.70"  Nov-Dec 5.93"  629 s

@@ -1,0 +1,8 @@
+covariance scale 1.29; variant rms at epoch: 0.34 km, 1.98 mm/s; MC 1-sigma: 0.37 km, 2.26 mm/s; AMR 0.01686 x (1 +- 0.1)
+main         earth reentry 55.4%  escape 41.0%  moon impact  2.6%  none  1.0% | re-entry before 2030:  8.9%, before 2035: 35.1% | lowest perigee 2029-30 (5/50/95 %): 6539 / 9745 / 16972 km   [53 s]
+step /2      earth reentry 57.0%  escape 39.7%  moon impact  1.6%  none  1.6% | re-entry before 2030:  8.9%, before 2035: 34.4% | lowest perigee 2029-30 (5/50/95 %): 6539 / 9745 / 16972 km   [129 s]
+state only   earth reentry 43.0%  escape 53.8%  moon impact  2.6%  none  0.7% | re-entry before 2030:  0.0%, before 2035: 30.2% | lowest perigee 2029-30 (5/50/95 %): 11102 / 12156 / 13060 km   [67 s]
+AMR only     earth reentry 59.3%  escape 38.7%  moon impact  1.0%  none  1.0% | re-entry before 2030: 10.5%, before 2035: 39.0% | lowest perigee 2029-30 (5/50/95 %): 6557 / 9881 / 16912 km   [67 s]
+AMR 3 %      earth reentry 57.7%  escape 40.0%  moon impact  1.6%  none  0.7% | re-entry before 2030:  0.3%, before 2035: 43.9% | lowest perigee 2029-30 (5/50/95 %): 6860 / 9676 / 13232 km   [54 s]
+J2 only      earth reentry 38.4%  escape 58.4%  moon impact  3.3%  none  0.0% | re-entry before 2030: 11.8%, before 2035: 25.6% | lowest perigee 2029-30 (5/50/95 %): 6713 / 12723 / 14292 km   [27 s]
+no J2        earth reentry 64.6%  escape 29.8%  moon impact  2.3%  none  3.3% | re-entry before 2030:  0.0%, before 2035: 12.1% | lowest perigee 2029-30 (5/50/95 %): 11321 / 12898 / 14158 km   [55 s]

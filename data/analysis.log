@@ -1,0 +1,36 @@
+2026 trajectory: linked: state+A1A2A3 50689 states
+  linked: state+A1A2A3     lowest perigee (10-min samples) 8567 km on 2026-07-28 16:18; e max 0.9575; i min 1.17 deg
+  linked: state+A1         lowest perigee (10-min samples) 8574 km on 2026-07-28 16:18; e max 0.9575; i min 1.17 deg
+linked fit - Bill Gray TLE at 2025-12-31 22:58: 4037 km
+unified: 2011-07-17 23:58 -> 2038-12-18 23:58 240384
+  2011-07 .. 2016-07        214 rev  mean P 8.587 d (8.23-9.12)  3:1 angle  -12.2 turns  e 0.57-0.96  q 8083-75568 km  closest Moon 101462 km
+  2016-08 .. 2018            97 rev  mean P 9.042 d (8.24-10.15)  3:1 angle   -0.7 turns  e 0.58-0.94  q 10560-82068 km  closest Moon 76032 km
+  2019 .. 2025-07           253 rev  mean P 9.525 d (8.28-10.17)  3:1 angle  +11.6 turns  e 0.55-0.94  q 13284-88307 km  closest Moon 88156 km
+  2025-08 .. 2026-12         56 rev  mean P 8.986 d (8.23-10.07)  3:1 angle   -0.7 turns  e 0.60-0.96  q 9768-75670 km  closest Moon 74938 km
+  2027 .. 2035 (nominal)    169 rev  mean P 9.602 d (7.98-14.08)  3:1 angle   +9.2 turns  e 0.61-0.95  q 12673-88239 km  closest Moon 23765 km
+2026: 39 perigees, lowest 8543 km (2165 km altitude) on 2026-07-28 16:18; 7 below 10,200 km, 11 below 12,000 km; e max 0.9576, i min 1.02 deg
+lunar passes inside 100,000 km: 55 | closest before 2027: 2026-02-01 22:33 74922 km
+    2028-02-10 11:41   63.1k km  behind Moon    da   +5.6k km  de +0.045
+    2028-10-14 02:13   63.7k km  ahead of Moon  da  -17.8k km  de +0.019
+    2029-01-31 12:29   64.6k km  behind Moon    da  +15.9k km  de -0.101
+    2029-08-10 15:49   64.3k km  behind Moon    da   +6.3k km  de +0.032
+    2029-09-06 23:59   64.7k km  behind Moon    da   +6.4k km  de +0.008
+    2029-11-28 19:46   58.3k km  ahead of Moon  da  -10.8k km  de -0.004
+    2029-12-25 22:04   66.4k km  behind Moon    da  +10.8k km  de -0.101
+    2030-03-17 20:25   36.1k km  ahead of Moon  da  -13.1k km  de +0.068
+    2030-04-14 03:38   64.3k km  ahead of Moon  da   -8.7k km  de +0.068
+    2030-07-05 01:45   62.3k km  behind Moon    da   +7.5k km  de +0.004
+    2030-08-01 08:09   67.4k km  behind Moon    da  +17.5k km  de -0.050
+    2030-09-25 17:15   23.8k km  behind Moon    da  +17.6k km  de -0.230
+    2030-12-16 08:22   28.8k km  ahead of Moon  da   +4.3k km  de +0.124
+    2031-03-08 18:44   69.4k km  behind Moon    da   +6.2k km  de -0.055
+    2031-05-29 21:46   36.7k km  behind Moon    da  +86.1k km  de -0.466
+    2031-08-18 21:35   46.8k km  behind Moon    da +255.6k km  de -0.029
+    2037-05-11 16:10   65.7k km  behind Moon    da  +31.9k km  de +0.037
+    2037-06-07 21:56   65.1k km  behind Moon    da  +22.6k km  de +0.081
+3:1 zone (P 7.9-10.6 d): 154 of 305 leave it before their end; 150 re-enter from inside it
+  years in the zone from 2026-12-19, percentiles 5/25/50/75/95: 2.8 / 4.0 / 5.9 / 10.4 / 31.8
+  nominal leaves on 2030-10-30 17:31 ; ends: escape 2035-11-24 16:51
+  earth reentry : left the zone first 13 / 163;  time from leaving to the end (median): 5.0 yr
+  escape        : left the zone first 131 / 131;  time from leaving to the end (median): 5.0 yr
+  moon impact   : left the zone first 9 / 9;  time from leaving to the end (median): 4.8 yr

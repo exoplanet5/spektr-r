@@ -1,0 +1,4 @@
+linked: state+A1               chi2  66010.7/604  rms  8.13"  A [e-12] [68.68  0.    0.  ]  AMR 0.01506 ± 0.00002  nfev 22
+linked: state+A1A2A3           chi2  36359.6/604  rms  6.49"  A [e-12] [ 66.8  -20.49  -0.97]  AMR 0.01465 ± 0.00002  nfev 22
+linked: state+A1A2A3     rms Jan 11.32"  Nov-Dec 4.02"  1036s
+linked: state+A1         rms Jan 11.22"  Nov-Dec 6.93"  1224s

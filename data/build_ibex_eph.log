@@ -1,0 +1,8 @@
+08051a.tle 17520 -> 17520 1.2s median worst resid 17.744999999999997
+08051a21.tle 8760 -> 8760 0.6s median worst resid 18.69
+08051a22.tle 8760 -> 8760 0.7s median worst resid 17.87
+08051a23.tle 8760 -> 8760 0.6s median worst resid 16.74
+08051a24.tle 8784 -> 8784 0.6s median worst resid 16.990000000000002
+08051a25.tle 8760 -> 8760 0.7s median worst resid 17.53
+(61344, 8) 2018-01-01 00:00:00.000 2025-12-31 23:00:00.000 0 nan rows
+gaps > 1 h: [('2019-12-31', np.float64(8785.0))]

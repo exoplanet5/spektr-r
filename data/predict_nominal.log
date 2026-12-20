@@ -1,0 +1,2 @@
+covariance scale 1.29; variant rms at epoch: 0.34 km, 1.98 mm/s; MC 1-sigma: 0.37 km, 2.26 mm/s; AMR 0.01686 x (1 +- 0.1)
+compiled - precise model (nominal): 0.0 km at 30 d, 0 at 180 d, 0 at 1 yr, 15 at 2 yr, 594 at 3 yr   (129 s)

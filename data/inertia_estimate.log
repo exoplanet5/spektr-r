@@ -1,0 +1,18 @@
+mass 3510 kg, centre of mass x = -0.34 m from the dish vertex
+moments about X (dish axis), Y (wing axis), Z: 19743, 25045, 26037 kg m^2
+ratios Ix/Iz 0.758  Iy/Iz 0.962
+  turn about Z (largest)     : wobble period     959 s
+  turn about Y               : middle axis, unstable
+  turn about X (dish axis)   : wobble period     477 s
+observed: P2 = 718.5 s, P2/P1 = 6.66
+
+scan of the reflector mass and the focal-container mass (kg): wobble period for a turn about Z, and which axis is largest
+  reflector 1100, focal 200: Ix  16172 Iy  20285 Iz  21277  largest Z  P2(about Z)    868 s  P2(about X)    489 s
+  reflector 1100, focal 300: Ix  16143 Iy  22981 Iz  23973  largest Z  P2(about Z)    745 s  P2(about X)    346 s
+  reflector 1100, focal 400: Ix  16114 Iy  25495 Iz  26487  largest Z  P2(about Z)    681 s  P2(about X)    284 s
+  reflector 1400, focal 200: Ix  19772 Iy  22517 Iz  23508  largest Z  P2(about Z)   1182 s  P2(about X)    775 s
+  reflector 1400, focal 300: Ix  19743 Iy  25045 Iz  26037  largest Z  P2(about Z)    959 s  P2(about X)    477 s
+  reflector 1400, focal 400: Ix  19714 Iy  27391 Iz  28383  largest Z  P2(about Z)    854 s  P2(about X)    368 s
+  reflector 1700, focal 200: Ix  23372 Iy  24593 Iz  25585  largest Z  P2(about Z)   1745 s  P2(about X)   1645 s
+  reflector 1700, focal 300: Ix  23343 Iy  26953 Iz  27945  largest Z  P2(about Z)   1266 s  P2(about X)    726 s
+  reflector 1700, focal 400: Ix  23314 Iy  29131 Iz  30123  largest Z  P2(about Z)   1081 s  P2(about X)    507 s

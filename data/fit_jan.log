@@ -1,0 +1,6 @@
+Nov-Dec nominal carried back to January: mean O-C RA -74" Dec +393", rms 409"
+jan: state+A1                  chi2    354.3/140  rms  1.55"  A [e-12] [90.81  0.    0.  ]  AMR 0.01991 ± 0.00352  nfev 10
+jan: gravity only              chi2    386.3/140  rms  1.62"  A [e-12] [0. 0. 0.]  AMR 0.00000 ± 0.00000  nfev 7
+jan fit: a 182323.6 km  e 0.795976  i 81.5928  node 315.6260  argp 357.6355  q 37198  Q 327449  P 8.9673 d
+carried: a 182372.9 km  e 0.795589  i 81.5736  node 315.6318  argp 357.6403  q 37279  Q 327467  P 8.9709 d
+carried - fitted at 2026 Jan 13.0 TT: 1402 km

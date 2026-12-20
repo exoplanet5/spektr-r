@@ -1,0 +1,9 @@
+# rebuilt by the scripts in src/
+data/*.npy
+data/*.npz
+# raw photometry table, kept local
+photometry/
+# scratch
+fo/
+__pycache__/
+.DS_Store

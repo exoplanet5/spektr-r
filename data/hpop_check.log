@@ -1,0 +1,7 @@
+HPOP commit 3a16d07 ephemeris de440s.bsp
+HPOP default (Earth 8x8, planets)   ( 6.5 s)  |HPOP - force.py| km at 30/180/365/730/1095 d: 0.1 / 0.4 / 5.0 / 112.8 / 3834.8   |HPOP - fastprop|: 0.2 / 0.5 / 5.1 / 127.6 / 4147.9
+     force keywords: {'degree': 10, 'harmonics': True, 'earth': True, 'sun': True, 'earth_harmonics': True, 'earth_degree': 8, 'planets': True, 'srp': True, 'cr': 1.0, 'amr': 0.016856886812970012, 'rtol': 1e-12, 'atol': 1e-14}
+HPOP earth_degree=4                 ( 6.6 s)  |HPOP - force.py| km at 30/180/365/730/1095 d: 0.2 / 0.5 / 5.3 / 79.5 / 2597.9   |HPOP - fastprop|: 0.2 / 0.6 / 5.4 / 94.4 / 3063.8
+HPOP earth_degree=12                ( 7.0 s)  |HPOP - force.py| km at 30/180/365/730/1095 d: 0.1 / 0.4 / 5.0 / 112.8 / 3837.7   |HPOP - fastprop|: 0.2 / 0.5 / 5.1 / 127.7 / 4150.5
+HPOP point-mass Earth, no planets   ( 3.8 s)  |HPOP - force.py| km at 30/180/365/730/1095 d: 47.9 / 736.9 / 3088.7 / 26249.3 / 75712.1   |HPOP - fastprop|: 47.9 / 737.0 / 3088.8 / 26234.7 / 75649.0
+|fastprop - force.py|: 0.0 / 0.1 / 0.1 / 14.9 / 588.3
