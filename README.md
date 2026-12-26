@@ -25,18 +25,17 @@ model from the P13 light curve of 2026-12-19. Method and layout follow `~/cisclu
   comes down below 1,500 km altitude, and 22 of those 78 orbits go below 120 km between 2029-07 and 2030-08. The 2026
   year-average AMR (0.0146–0.0151) lies in that band. The AMR is set by the attitude.
 
-**Tumbling** (2026-12-19, 2 h 50 min of P13 photometry)
-- **Two periods:** rotation **107.804 ± 0.001 s** and wobble **718.5 ± 1.5 s**. The second period shows in the smooth curve and,
-  independently, in flashes that come at fixed rotation phases but only in certain rotations.
-- **A flat spin of the dish.** A faceted 3D model (10-m dish, bus, focal container, wings; free rigid-body rotation) fits the
-  369 smooth points to 0.074 mag. The body turns about an axis 69–121° from the dish axis, so the dish flips end over end:
-  its front (albedo 0.30) makes the 13.9-mag maximum, its back (0.16) the 15.1-mag one. The wobble is 1–4°.
-- **The flashes confirm the wobble.** They were not fitted, yet the Sun–observer bisector crosses one fixed direction of the
-  body in 29 of the 32 "B" flash exposures and in 3 of the 53 quiet ones at the same rotation phase.
-- **Not determined:** where the angular momentum points along a 15°-wide band (three places fit: RA 352° Dec +87°, RA 233°
-  Dec +33°, RA 130° Dec −60°). A second night a week or more later would settle it.
-- **Consistent with the orbit:** the model shows the Sun 57–59 m² on average; the orbit fit needs Cr·A = 56–62 m².
-- Interactive view: `tumbling_3d.html` (open in a browser).
+**Tumbling** (two nights: 2026-12-19, 480 × 20 s; 2026-12-25, 379 × 8 s)
+- **The spin changed.** Turn period **107.803 ± 0.002 s** on 12-19 and **106.963 ± 0.010 s** on 12-25: 0.84 s shorter in six days. It is not
+  an alias, a light-time or a viewing effect. The wobble period is 717–718 s on 12-19; the short second night agrees (725 ± 14 s).
+- **The dish flips end over end.** The dish axis is 80–84° from the line of the angular momentum (medians of the five solutions).
+- **Axis line in space:** RA 8–18° or the opposite direction, Dec −17° to +28° depending on the solution. Three solutions fit equally well:
+  RA 13° Dec −17°; the same line with the opposite sense, RA 192° Dec +17°; and RA 8° Dec +28°. The sense of rotation is not determined.
+- **Open conflict:** the best fits turn about an axis 15–36° from the wing axis. An intact spacecraft can turn steadily only about an axis
+  near Z. Holding the model to that fits less well (ln likelihood 18–22 lower), but both groups of flashes, which were not fitted,
+  follow fixed directions of the body only in those solutions.
+- **Reflectance:** dish front 0.28–0.32, dish back 0.13–0.20 (diffuse + glossy, visible).
+- Interactive view: `tumbling_3d.html` (open in a browser). Details: *Two-night inversion* below.
 
 ## Data
 
@@ -255,7 +254,11 @@ flat in a lock and runs when the orbit circulates.
 **Limits.** Cannonball radiation pressure with a constant AMR per orbit, no drag (it would act only on the last passes),
 no solar-system return of the escaping orbits, EGM96 only to 4×4, UT1 = UTC, precession–nutation frozen at the 2026 epoch.
 
-## Tumbling state from the light curve of 2026-12-19 (plots 07–09, `tumbling_3d.html`)
+## Tumbling state from the light curve of 2026-12-19 (plots 07–09)
+
+**Superseded by *Two-night inversion* below**, except for the periods and the flash list. None of the poles found here predicts the second
+night. This model had wings of half the real size and no white panels, assumed matte surfaces, and applied the Sun-distance term with
+the wrong sign (corrected in `src/tumble.py` on 2026-12-26; its albedos below are 6 % too high).
 
 **Data.** 480 exposures of 20 s every 20.97 s, 17:04:59 → 19:54:55 UTC (2 h 50 min, 94.6 rotations), P13, RASA 11 + QHY268M, Lum,
 zero point on Gaia. Range 312,200 → 307,200 km, phase angle 53.6°. 429 points are used (51 are blended or below S/N 7).
@@ -345,6 +348,7 @@ The A group is split the same way but less cleanly (3–9 of 22 against 0–5 of
   2–4 % of 1. Putting the principal axes on the geometric ones with the turn about Z, as the mass budget suggests, fits worse
   (1,072). So either the principal axes are tilted about 25° from the geometric ones or the assumed dimensions are off; the mass
   budget has Iy within 4 % of Iz, so a small asymmetry is enough to move the largest-moment axis toward the wings.
+  (No longer valid: with the real wings Iy/Iz is 0.79–0.92, see *Two-night inversion*.)
 - **The absolute albedos** rest on Lambert scattering and on the Gaia-G zero point (Sun at −26.90); the front : back ratio
   of 2 : 1 is better determined than either value.
 - The wing angle and the albedos of the small parts trade against each other.
@@ -356,6 +360,7 @@ instrument containers, bus 1,080 kg, wings 2 × 40 kg)
 - A turn about Z then has a wobble period of 680–1,750 s (960 s for the central case; 745 s with a 1,100 kg reflector and
   a 300 kg focal container). The observed 718 s is inside that range, so a flat spin about the largest-moment axis with a
   small residual wobble is what the mass distribution predicts.
+  (With the real wings the predicted range is wider and centred lower: 2.5–11 turns, median 4.1, against 6.65 observed.)
 - A spin about the dish axis (the smallest moment) would not change the dish's brightness at all and is excluded by the
   2.5-mag amplitude.
 
@@ -372,10 +377,90 @@ two independent measurements of the same area agree.
 axes assumed fixed in the body (a rigid body: the wings and the dish petals do not flex). The sense of rotation is tied to the
 pole solution and is not separately determined.
 
+## Two-night inversion (plots 10–13, `tumbling_3d.html`; `src/run_inversion.sh`)
+
+**Period of 2026-12-25.** Fourier series, phase dispersion, template timing and a quasi-periodic Gaussian process agree:
+106.963 ± 0.010 s (0.008 s statistical, 0.006 s from the choice of flux column and frames). The value first quoted, 106.969 ± 0.007 s, is
+confirmed; `phase_fold.csv` itself is folded with 106.9585 s. One common period for both nights is excluded, as are the aliases of both
+cadences, half and double periods. A steady change needs −0.14 s/day; neither night is long enough to see it.
+
+**Data.** 12-19: 369 points of the smooth curve (60 flashes left out). 12-25: 338 points of `mag_corrected` (neighbouring stars removed),
+quoted errors × 1.4; the passage of a G = 12.95 star (t = 140–340 s) and frames with fewer than 600 zero-point stars are left out. Phase
+angle 53.6° and 38.7°; the Sun–observer bisector moved 10.2° between the nights.
+
+**Body** (`data/structure.json`: value, uncertainty and source of every dimension). Published: 10-m dish, f = 4.22 m, 27 petals, 3-m centre, 17.0-m
+span, 1.5-m antenna, centre of mass. Scaled from the ILRS and protocol drawings (± 2–5 cm): wings 26.2 m² per side, bus, tanks, focal
+container, cold radiator, −Z and ±Y plates. Unknown and left free: wing angle, pointing of the antenna. The model shows 91 m² along the dish
+axis; the published profile area is 93 m². Not found in any source: the inertia tensor, the back of the wings, any optical measurement.
+
+**Light** (`src/photomodel.py`). Ten materials, each with a diffuse term and two glossy lobes (Cook–Torrance, GGX, roughness 0.2 and 0.45); every
+part shadows and hides every other. Tests (`src/test_photomodel.py`, `src/test_posterior.py`): Lambert sphere to 4·10⁻⁶; the glossy lobe never returns
+more than it receives; 1,200 shadow rays against a triangle mesh. Left out: light reflected twice inside the dish (3–6 %), the back of the antenna,
+glints of the solar cells.
+
+**Motion.** Torque-free rigid body, one energy and one angular-momentum direction for both nights, separate rate and phase.
+- *Free axis:* any principal axes and moments that a rigid body can have (0.45–0.995 of the largest).
+- *Mass budget:* moments and axes from the component masses (`src/inertia_prior.py`; the split is assumed): Ix : Iy : Iz = 0.74 ± 0.11 : 0.85 ± 0.04 : 1. The
+  largest moment is within 10° of Z in 93 % of the cases. The wing axis has the middle moment in 81 % and the smallest in 19 %, never the largest.
+
+**Likelihood** (`src/posterior.py`). Measurement errors with a 3 % floor and a free scale, plus model error that repeats with the turn and wobble phase (a
+Gaussian process, one per night, fitted to four solutions alike). The residuals of 12-19 correlate at +0.5 seven turns apart: treating them as
+independent counts the same model error again and again. Reflectances are integrated out exactly inside their limits.
+
+**Solutions** (medians and 95 % intervals within each solution; `data/posterior_summary.json`)
+
+| | pole RA, Dec | dish axis to L | turning axis to Y / Z | residual 12-19 / 12-25 | ln L against A |
+|---|---|---|---|---|---|
+| **A** free axis | 13° (8–18), −17° (−22 – −13) | 80° (59–82) | 21° / 108° | 0.05 / 0.14 mag | 0 |
+| **B** free axis, opposite sense | 192° (187–195), +17° (13–22) | 100° (97–104) | 165° / 80° | 0.05 / 0.17 | −3 to −4 |
+| **E** free axis, other pole | 8° (1–11), +28° (18–33) | 84° (81–87) | 36° / 55° | 0.06 / 0.17 | −3 to −4 |
+| **C** mass budget | 18° (−6–25), −4° (−12 – +16) | 83° (76–89) | 90° / 172° | 0.07 / 0.18 | −18 to −22 |
+| **D** mass budget, opposite sense | 193° (181–196), +16° (8–22) | 99° (95–108) | 90° / 9° | 0.06 / 0.18 | −22 to −24 |
+
+- ln L: range over a common noise model and one fitted to each solution. White noise would give −9, −24, −66 and −88: the ranking is the same, the
+  confidence is not.
+- **The sense of rotation is open** because each curve is almost its own mirror image in time (0.22 m² rms on 12-19 against a peak of 15 m²): the dish
+  traces the same cone either way.
+- **The azimuth of the turning axis about the dish axis rests on a few square metres** of white panels and film seen while the dish is edge-on. The
+  dish itself is symmetric and carries no information on it.
+- An intact spacecraft cannot stay near A's axis: a turn 1.6° from a middle axis leaves it within minutes. An axis near Y would have the largest moment only with
+  both wings gone or folded, or many petals lost beside them; nothing points to that. A's axis is best read as a sign of remaining error in the
+  shape or reflectance model.
+
+**Flashes** (not fitted; `data/checks.json`; permutation test, p < 0.0025 means none of 400)
+
+| | group A: flashes / quiet frames on one body direction | group B |
+|---|---|---|
+| A | 10 of 22 / 6 of 59 (p = 0.05) | 30 of 32 / 3 of 54 (p < 0.0025) |
+| B | 17 / 27 (0.09) | 30 / 3 (< 0.0025) |
+| E | 18 / 22 (0.003) | 21 / 0 (< 0.0025) |
+| C | 18 / 9 (< 0.0025) | 28 / 3 (< 0.0025) |
+| D | 20 / 13 (< 0.0025) | 32 / 7 (< 0.0025) |
+
+- Only the mass-budget motions explain both groups. This is independent of the fit and points the other way than ln L.
+- The direction is 4–43° (group A) and 17–26° (group B) from the nearest modelled flat surface: the mirrors are not identified.
+
+**Reflectance** (diffuse + glossy, 95 %): dish front 0.28–0.33 in B and D, 0.29–0.34 in E, up to 0.43 in A; dish back 0.09–0.28 in B, D and E. The intervals of A and C are wider because a few per cent of their samples sit in side solutions. How the front
+divides into diffuse and glossy is weakly known (A: 0.24 + 0.05, glossy part up to 0.27). The gap ring, container, side plates and antenna are set mostly by their priors.
+The aluminium-coated front was expected at 0.45–0.80 when new.
+
+**Checks**
+- *Convergence:* two independent ensembles for A and for C reach the same peak, and their medians differ by 0.04 and 0.09 σ (0.31 at most). Single walkers mix slowly
+  (R-hat 1.6–2.4), so the ends of the 95 % intervals are approximate. 3 % of C sits in a side solution.
+- *Known answer:* data simulated from A with the full noise model return 12 of 12 attitude values and 19 of 19 reflectances inside their 95 % intervals. This
+  tests the statistics, not the body model.
+- *Area:* the models show the Sun 56–62 m² on 12-19; the orbit fit gives Cr·A = 56–62 m² for 3,300–3,660 kg (64 m² for 3,800 kg).
+- *Torque:* the spin-up needs 2.2·10⁻⁵ N m along the angular momentum. That is 5 % of the published peak of the radiation torque, but the model
+  body gets at most 0.3·10⁻⁵ from sunlight. Gravity gradient at the perigee of 2026-12-22 (32,720 km) averages out. The cause is open.
+- *Fixed pole:* sunlight turns the angular momentum by 0.1–0.3° per day in the model, up to 2° between the nights. The fit neglects this. Over a year it can be
+  tens of degrees, so a comparison with the 2026 average of the radiation pressure is not possible with a fixed pole.
+
+**What would settle it:** a third night with a different Sun–spacecraft–observer plane, with exposures of 8 s or shorter, on a photometric night.
+
 ## Report page
 
 `docs/index.html` is the report: orbit evolution, outlook and the tumbling model in one bilingual page (English / 中文), with
-the nine figures embedded and a link to the interactive view. `src/build_report.py` builds it from
+the figures embedded and a link to the interactive view. `src/build_report.py` builds it from
 `report/spektr-r_report.md` and `report/spektr-r_report.zh.md`, and copies the full-resolution figures and
 `tumbling_3d.html` into `docs/`, so that `docs/` is a complete static site (the GitHub Pages root of this repository).
 
@@ -392,7 +477,11 @@ the nine figures embedded and a link to the interactive view. `src/build_report.
 | `plots/07_lightcurve_2026-12-19.png` | light curve, folded curve, where the flashes fall, periodograms, P₂ scan |
 | `plots/08_tumbling_model.png` | model against the data, components, ten rotations in time, the body as seen from P13 |
 | `plots/09_pole_and_flashes.png` | angular-momentum directions of all solutions, the wobble, the flash test in the body frame |
-| `tumbling_3d.html` | interactive: the fitted body turning, as seen from P13, the Sun or along the angular momentum, with the light curve |
+| `plots/10_two_night_model.png` | both light curves with the model, residuals, share of each part |
+| `plots/11_corner_attitude.png` | corner plot of the attitude, solutions A and C |
+| `plots/12_corner_reflectance.png` | corner plot of the reflectances, solutions A and C |
+| `plots/13_pole_posterior.png` | direction of the angular momentum: all five solutions and those of 12-19 alone |
+| `tumbling_3d.html` | interactive: the body with its fitted reflectances and shadows, five solutions, both nights, light curve, residuals and 90 % band |
 
 ## Files
 
@@ -407,7 +496,15 @@ the nine figures embedded and a link to the interactive view. `src/build_report.
 | `src/tumble.py` | body, shadowing, rigid-body rotation, photometry reduction and geometry |
 | `src/fit_tumble.py periods / spin / wobble / physical` | `data/lc_periods.npz`, `lc_flashes.csv`, `tumble_spin.npz`, `tumble_wobble.npz`, `tumble_physical.npz` (`TUMBLE_FRONT_MAX=0.12 … spin` → `tumble_spin_darkfront.npz`) |
 | `src/tumble_final.py`, `src/area_year.py`, `src/inertia_estimate.py` | `data/tumble_solutions.csv`, `tumble_final.npz`, `area_year.log`, `inertia_estimate.log` |
-| `src/plot_tumble.py`, `src/build_viewer.py` (+ `src/viewer_template.html`) | plots 07–09, `tumbling_3d.html` |
+| `src/plot_tumble.py`, `src/build_viewer.py` (+ `src/viewer_template.html`) | plots 07–09; the page of 2026-12-20 (would overwrite `tumbling_3d.html`) |
+| `src/run_inversion.sh` | the whole two-night inversion, about 45 min on 8 cores (`emcee` and `corner` needed) |
+| `src/make_structure.py`, `src/prepare_nights.py`, `src/inertia_prior.py` | `data/structure.json`, `lc_night1.npz`, `lc_night2.npz`, `inertia_prior.npy` |
+| `src/photomodel.py`, `src/invert.py` | body, shadows, BRDF; brightness tables, rigid-body motion, bounded reflectances |
+| `src/search_*.py`, `src/rank_search.py`, `src/refine_modes.py`, `src/collect_modes.py`, `src/prepare_posterior.py`, `src/select_final.py` | searches, noise model → `data/search/`, `data/noise_model.json`, `data/inversion_modes.json` |
+| `src/posterior.py`, `src/run_chains.sh`, `src/merge_chains.py` | chains → `data/posterior_*.npz` |
+| `src/results.py`, `src/checks.py`, `src/noise_check.py`, `src/calibration.py` | `data/posterior_summary.json`, `data/checks.json`, ranking and known-answer test |
+| `src/plot_inversion.py`, `src/build_viewer3d.py` (+ `src/viewer3d_template.html`) | plots 10–13, `tumbling_3d.html` |
+| `src/test_photomodel.py`, `src/test_posterior.py`, `src/test_viewer.py` | tests |
 | `src/hpop_check.py` | `data/hpop_check.log` |
 | `src/build_report.py`, `report/*.md` | `docs/index.html`, `docs/plots/`, `docs/tumbling_3d.html` |
 

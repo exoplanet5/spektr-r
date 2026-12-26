@@ -7,3 +7,7 @@ photometry/
 fo/
 __pycache__/
 .DS_Store
+
+data/tables/
+data/posterior_*.log
+data/search/

@@ -1,0 +1,229 @@
+{
+ "frame": "+X dish boresight, Y wing axis, +Z side of the 1.5-m antenna, origin at the dish vertex; metres",
+ "geometry": {
+  "f": {
+   "value": 4.22,
+   "sigma": 0.02,
+   "basis": "published",
+   "source": "http://www.asc.rssi.ru/radioastron/documents/rauh/en/rauh.pdf"
+  },
+  "R": {
+   "value": 5.0,
+   "sigma": 0.01,
+   "basis": "published",
+   "source": "http://www.asc.rssi.ru/radioastron/documents/rauh/en/rauh.pdf"
+  },
+  "r_disc": {
+   "value": 1.35,
+   "sigma": 0.03,
+   "basis": "photo",
+   "source": "https://arxiv.org/pdf/1303.5013"
+  },
+  "r_ring": {
+   "value": 1.54,
+   "sigma": 0.03,
+   "basis": "photo + drawing",
+   "source": "https://arxiv.org/pdf/1303.5013"
+  },
+  "hub_r": {
+   "value": 1.24,
+   "sigma": 0.02,
+   "basis": "drawing",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "hub_x0": {
+   "value": -0.58,
+   "sigma": 0.03,
+   "basis": "drawing",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "hub_x1": {
+   "value": -0.03,
+   "sigma": 0.03,
+   "basis": "drawing",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "sci_r": {
+   "value": 0.4,
+   "sigma": 0.03,
+   "basis": "drawing",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "sci_x": {
+   "value": -1.07,
+   "sigma": 0.05,
+   "basis": "drawing",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "sci_hy": {
+   "value": 0.8,
+   "sigma": 0.3,
+   "basis": "assumed length",
+   "source": "assumed"
+  },
+  "bus_w": {
+   "value": 1.93,
+   "sigma": 0.02,
+   "basis": "drawing",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "bus_x0": {
+   "value": -2.216,
+   "sigma": 0.02,
+   "basis": "drawing",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "bus_x1": {
+   "value": -1.52,
+   "sigma": 0.02,
+   "basis": "drawing",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "tank_r": {
+   "value": 0.355,
+   "sigma": 0.015,
+   "basis": "drawing",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "tank_yz": {
+   "value": 0.81,
+   "sigma": 0.03,
+   "basis": "drawing",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "tank_x": {
+   "value": -1.85,
+   "sigma": 0.03,
+   "basis": "drawing",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "wing_x": {
+   "value": -1.727,
+   "sigma": 0.02,
+   "basis": "drawing",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "wing_y0": {
+   "value": 1.813,
+   "sigma": 0.02,
+   "basis": "drawing",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "wing_y1": {
+   "value": 8.505,
+   "sigma": 0.02,
+   "basis": "published span 17.000 m",
+   "source": "https://ilrs.dgfi.tum.de/docs/radioastron_3.pdf"
+  },
+  "wing_w": {
+   "value": 2.048,
+   "sigma": 0.02,
+   "basis": "drawing",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "wing_fill": {
+   "value": 0.957,
+   "sigma": 0.01,
+   "basis": "drawing (gaps between 4 panels)",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "foc_r": {
+   "value": 0.39,
+   "sigma": 0.02,
+   "basis": "drawing",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "foc_x0": {
+   "value": 4.51,
+   "sigma": 0.03,
+   "basis": "drawing",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "foc_x1": {
+   "value": 5.53,
+   "sigma": 0.03,
+   "basis": "drawing",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "feed_r": {
+   "value": 0.43,
+   "sigma": 0.03,
+   "basis": "drawing",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "feed_x0": {
+   "value": 3.93,
+   "sigma": 0.05,
+   "basis": "drawing",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "strut_r": {
+   "value": 0.05,
+   "sigma": 0.01,
+   "basis": "photo (0.15 x 0.05 m bars, same mean width)",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "hga_r": {
+   "value": 0.75,
+   "sigma": 0.005,
+   "basis": "published",
+   "source": "http://www.asc.rssi.ru/radioastron/documents/rauh/en/rauh.pdf"
+  },
+  "hga_px": {
+   "value": -2.48,
+   "sigma": 0.03,
+   "basis": "drawing",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "hga_pz": {
+   "value": 2.27,
+   "sigma": 0.3,
+   "basis": "drawing; published vector gives 2.57",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "hga_arm": {
+   "value": 0.8,
+   "sigma": 0.05,
+   "basis": "drawing",
+   "source": "scaled from the ILRS / protocol drawings (10-m rim, 17.000-m span)"
+  },
+  "hga_tilt": {
+   "value": 31.8,
+   "sigma": 60,
+   "basis": "zero-drive pose; final pose unknown",
+   "source": "https://arxiv.org/pdf/2110.02437"
+  }
+ },
+ "mass": {
+  "total_kg": {
+   "value": 3800,
+   "sigma": 100,
+   "basis": "inferred: 3850 kg at launch, 230-255 kg propellant left",
+   "source": "Lavochkin project page; Avdeev et al."
+  },
+  "com": {
+   "value": [
+    -0.16,
+    0,
+    0.02
+   ],
+   "sigma": [
+    0.06,
+    0.01,
+    0.03
+   ],
+   "basis": "published table shifted to the vertex",
+   "source": "https://ilrs.dgfi.tum.de/docs/LRR_eng_radioastron.pdf"
+  },
+  "inertia": "not published"
+ },
+ "finishes": {
+  "dish_front": "aluminium coating on carbon fibre, satin silver-grey",
+  "dish_back": "crinkled gold-coloured insulation film",
+  "bus": "same film",
+  "plates": "white",
+  "cells": "dark, mirror-like",
+  "wing_back": "not seen in any source",
+  "struts": "black carbon fibre"
+ }
+}

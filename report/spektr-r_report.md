@@ -1,16 +1,16 @@
 # Spektr-R: a ten-metre dish tumbling beside a lunar resonance
 
-*Orbit evolution, outlook and tumbling state of 2011-037A (Spektr-R / RadioAstron, NORAD 37755) · orbit of 2026-12-19 · light curve of 2026-12-19 · report of 2026-12-20*
+*Orbit evolution, outlook and tumbling state of 2011-037A (Spektr-R / RadioAstron, NORAD 37755) · orbit of 2026-12-19 · light curves of 2026-12-19 and 12-25 · report of 2026-12-26*
 
-**Spektr-R, the 10-m space radio telescope that fell silent in January 2019, is still in its 9-day orbit between 8,500 and 340,000 km from the Earth, and it is not going to stay there.** In 2026 its eccentricity rose to 0.958 and its perigee fell to 8,543 km, the lowest since 2016, with no lunar flyby involved. Its period has stayed within 12 % of one third of a month for fifteen years, yet the orbit has never been locked to the Moon the way IBEX is: it sits in the chaotic layer of the 3:1 resonance. From the astrometry of November–December 2026 the orbit can be predicted to the end of 2028. After that, 305 trial orbits spread out. Over a century about half of them re-enter, four in ten leave the Earth–Moon system and a few hit the Moon; half are gone by 2037. Whether the first re-entries come as early as 2029 depends on one number, the radiation-pressure coefficient, and that number is set by how the spacecraft tumbles. A light curve taken on 2026-12-19 shows how: the dish turns end over end every 107.8 s with a small wobble every 718 s, and a three-dimensional model of that motion presents the Sun the same area that the orbit fit requires.
+**Spektr-R, the 10-m space radio telescope that fell silent in January 2019, is still in its 9-day orbit between 8,500 and 340,000 km from the Earth, and it is not going to stay there.** In 2026 its eccentricity rose to 0.958 and its perigee fell to 8,543 km, the lowest since 2016, with no lunar flyby involved. Its period has stayed within 12 % of one third of a month for fifteen years, yet the orbit has never been locked to the Moon the way IBEX is: it sits in the chaotic layer of the 3:1 resonance. From the astrometry of November–December 2026 the orbit can be predicted to the end of 2028. After that, 305 trial orbits spread out. Over a century about half of them re-enter, four in ten leave the Earth–Moon system and a few hit the Moon; half are gone by 2037. Whether the first re-entries come as early as 2029 depends on one number, the radiation-pressure coefficient, and that number is set by how the spacecraft tumbles. Light curves of 2026-12-19 and 12-25 show how: the dish turns end over end, once every 107.80 s on the first night and every 106.96 s six days later, with a small wobble. A three-dimensional model with sourced dimensions reproduces both nights to about 0.05 and 0.15 magnitudes, and shows the Sun the same area that the orbit fit requires. Which way it turns, and about which axis of the body, the two nights do not settle.
 
-Three kinds of evidence are kept apart below. **Published** means a paper or web page, cited by link. **This work** means numerical results computed in this project. **Inference** means a conclusion drawn here that no source states. Everything after 2026-12-19 is a prediction.
+Three kinds of evidence are kept apart below. **Published** means a paper or web page, cited by link. **This work** means numerical results computed in this project. **Inference** means a conclusion drawn here that no source states. Every orbit after 2026-12-19 is a prediction.
 
 ---
 
 ## 1. The object, the data and the orbit of 2026-12-19
 
-Spektr-R was launched on 2011-07-18 into an orbit reaching almost to the Moon, so that its 10-m antenna and telescopes on the ground formed an interferometer up to 350,000 km long ([Kardashev et al. 2013](https://arxiv.org/abs/1303.5013)). The orbit evolves strongly under lunar and solar perturbations: during the mission the perigee ranged between about 7,000 and 80,000 km while the apogee stayed near 300,000–350,000 km ([Kardashev et al. 2013](https://arxiv.org/abs/1303.5013); [Zakhvatkin et al. 2018](https://arxiv.org/abs/1812.01623)). The spacecraft is a 10-m dish of 27 carbon-fibre petals around a 3-m solid mirror, with a focal container on six legs in front and a hexagonal Navigator bus with two solar wings behind; it weighed 3,660 kg at launch ([RussianSpaceWeb](https://russianspaceweb.com/spektr_r_design.html)). It stopped answering commands on 2019-01-11 and the mission was closed that May ([Wikipedia](https://en.wikipedia.org/wiki/Spektr-R)). Since then it has been an uncontrolled object, picked up now and then by asteroid surveys.
+Spektr-R was launched on 2011-07-18 into an orbit reaching almost to the Moon, so that its 10-m antenna and telescopes on the ground formed an interferometer up to 350,000 km long ([Kardashev et al. 2013](https://arxiv.org/abs/1303.5013)). The orbit evolves strongly under lunar and solar perturbations: during the mission the perigee ranged between about 7,000 and 80,000 km while the apogee stayed near 300,000–350,000 km ([Kardashev et al. 2013](https://arxiv.org/abs/1303.5013); [Zakhvatkin et al. 2018](https://arxiv.org/abs/1812.01623)). The spacecraft is a 10-m dish of 27 carbon-fibre petals around a 3-m solid mirror, with a focal container on six legs in front and an octagonal Navigator bus with two solar wings behind; it weighed 3,660 kg at launch ([RussianSpaceWeb](https://russianspaceweb.com/spektr_r_design.html)). It stopped answering commands on 2019-01-11 and the mission was closed that May ([Wikipedia](https://en.wikipedia.org/wiki/Spektr-R)). Since then it has been an uncontrolled object, picked up now and then by asteroid surveys.
 
 | span | source (this work unless noted) |
 |---|---|
@@ -18,6 +18,7 @@ Spektr-R was launched on 2011-07-18 into an orbit reaching almost to the Moon, s
 | 2026-01-07 → 01-18 | 70 astrometric positions from 14 stations (NEOCP) |
 | 2026-11-10 → 12-19 | 215 astrometric positions from 34 stations (NEOCP), plus 429 positions from the photometry frames of Dec 19, used as 17 normal points |
 | 2026-12-19 17:05 → 19:55 UTC | 480 exposures of 20 s: the light curve |
+| 2026-12-25 16:32 → 17:30 UTC | 379 exposures of 8 s: the second light curve |
 | 2026-12-19 → 2126 | 305 predicted orbits |
 
 **The orbit now** (this work). The fit uses the Earth's gravity field to degree 4, the Moon, the Sun, Venus and Jupiter, and radiation pressure with the Earth's shadow.
@@ -114,7 +115,7 @@ Each orbit was followed for a hundred years, or until it re-entered (perigee bel
 - **A single orbit after 2029 is one draw.** Running the same 305 orbits twice changes the fate of four in ten, because differences at the level of rounding grow a hundredfold each year; the shares move by two points.
 - **How firm the shares are.** Halving the integration step, scattering only the states or only the area-to-mass ratio, and narrowing its scatter to 3 % give 43–59 % re-entry and 39–54 % escape. Dropping the Earth's tesseral gravity or all of its oblateness moves the shares by 10–15 points, so those terms belong in the calculation.
 
-## 6. The light curve of 2026-12-19: two periods
+## 6. The light curves: two periods, and a spin that changed
 
 ![Light curve](../plots/07_lightcurve_2026-12-19.png)
 *Top: 480 exposures of 20 s. Middle: the curve folded on 107.804 s, and the flashes in rotation phase against wobble phase. Bottom: periodograms and the search for the second period.*
@@ -127,36 +128,46 @@ On 2026-12-19 the spacecraft was 310,000 km away at a phase angle of 53.6° and 
 - **Wobble period 718.5 ± 1.5 s.** The smooth curve itself is modulated at this period (its two-period description improves χ² from 886 to 531), and twenty rotations equal three such periods. The spacecraft is in free precession: a true tumbler, though a gentle one.
 - The brightest flash averages 18.6 m² of extra reflecting area over 20 s. For a glint lasting a fraction of a second that is magnitude 9–10, which a few hundredths of a square metre of flat mirror-like surface can give at this distance.
 
+**Six days later the spin was faster.** On 2026-12-25 the spacecraft was followed for 58 minutes with 379 exposures of 8 s (299,000 km, phase angle 38.7°). The rotation period was **106.963 ± 0.010 s**, 0.84 s shorter than on 12-19 (this work). Fourier series, phase dispersion, template timing and a Gaussian process agree on it. It is not a sampling alias: no single period fits both nights. Light travel time and the changing viewing direction are about a thousand times too small.
+
 ## 7. A three-dimensional model: the dish flips end over end
 
-![The model against the light curve](../plots/08_tumbling_model.png)
-*Top: the model through the 20-s exposures against the smooth curve, and what each part of the spacecraft contributes. Middle: ten rotations. Bottom: the model as seen from the telescope over one rotation.*
+![Both light curves and the model](../plots/10_two_night_model.png)
+*Top: both nights folded on their periods, with the best fit (red) and the solution that respects the mass budget (white); yellow rings are flashes, which were not fitted. Middle: residuals, and what each part of the spacecraft contributes. Bottom: six rotations.*
 
-The model (this work) is a faceted spacecraft: the 10-m paraboloid with its front and back as separate surfaces, the bus, the focal container and two solar wings, 618 facets in all. Every facet scatters as a matte surface and can shadow or hide the others. The body rotates as a free rigid body, and the predicted brightness is averaged over each 20-s exposure. Only the dish diameter and focal length are published; the other dimensions are assumed. Flashes are left out of the fit and kept for a test.
+The model (this work) is built from published dimensions and engineering drawings: the 10-m dish, its gold-film back, the focal container, the bus, two solar wings of 26 m² with a 17-m span, white panels and the 1.5-m antenna. Ten materials each have a matte and a glossy reflectance. Every part shadows and hides the others, and the body moves as a free rigid body with one angular-momentum direction for both nights. The wing angle and the antenna's pointing at the loss of contact are not published, so they are left free.
 
-- **It fits to 0.074 mag** over 369 points, with five albedos and twelve parameters for the motion and the wing angle.
-- **The dish flips end over end.** The body turns about an axis 69–121° from the dish axis. The bright maximum is the front of the dish facing between Sun and observer (albedo 0.30); half a turn later the back does the same (albedo 0.16); the minima are the dish edge-on. A spin about the dish axis would leave its brightness constant and is excluded by the 2.5-magnitude amplitude.
-- **The wobble is 1–4°.** The turning axis circles the angular momentum at that distance every 718 s.
-- **The flashes confirm it.** They were not fitted. Following the Sun–observer bisector in the body frame through every exposure, it crosses one fixed direction of the body, within 1.5°, in 29 of the 32 exposures of flash group B and in 3 of the 53 quiet exposures at the same rotation phase. Without the wobble the count is 1 of 32 against 2 of 53.
-- **The mass distribution allows it.** A rough mass budget gives the largest moment of inertia about an axis perpendicular to the dish axis, and a wobble period of 680–1,750 s for a turn about it; 718 s is inside that range (inference: the internal mass split is assumed).
+- **The dish flips end over end.** Its axis lies 80–84° from the line of the angular momentum. The bright maximum is the front of the dish, the faint one its back, and the minima are the dish edge-on.
+- **The front is darker than new aluminium.** The front reflects 0.28–0.32 of the light and the back 0.13–0.20 (medians of five solutions). An aluminium-coated surface like this one would be expected at 0.45–0.80 when new (inference).
+- **The wobble is a few degrees.** The turning axis swings 2–5° from its mean direction.
 
-![Angular momentum and flashes](../plots/09_pole_and_flashes.png)
-*Top left: every solution found, on the sky. Top right: the wobble. Bottom: the bisector's path in the body frame during flash exposures (yellow) and quiet ones (grey).*
+![Direction of the angular momentum](../plots/13_pole_posterior.png)
+*Posterior of the angular-momentum direction for each solution. Crosses: solutions from 12-19 alone, now superseded.*
 
-**What one night cannot give.** The direction of the angular momentum is fixed only to a band about 15° wide, lying 90° from the Sun–observer bisector. Three places on it fit: RA 352°, Dec +87° (the one shown); RA 233°, Dec +33°; RA 130°, Dec −60°. A second night a week or more later, when the bisector has moved, would reduce the band to a point. The model also cannot tell whether the turning axis is the axis of largest or smallest moment, and it prefers principal axes tilted about 25° from the spacecraft's geometric axes.
+**What two nights fix, and what they do not.** The first report offered three possible poles from one night. None of them predicts the second night. Three new solutions fit both nights equally well: RA 13°, Dec −17°; the same line with the opposite sense of rotation, RA 192°, Dec +17°; and RA 8°, Dec +28°. So the right ascension of the axis line is known to about ten degrees and the declination is not. The sense of rotation stays open because each light curve looks almost the same played backwards.
 
-The fitted motion can be watched in the [interactive 3D view](tumbling_3d.html): the model turning as seen from the telescope, from the Sun or along the angular momentum, with the observed and modelled light curve running alongside.
+![Corner plot of the attitude](../plots/11_corner_attitude.png)
+*Joint posterior of the attitude: best fit (blue) and mass-budget solution (red). Numbers are medians with 1σ ranges.*
+
+**A conflict that is still open.** The best fits turn about an axis 15–36° from the solar-wing axis. With its 17-m wings an intact spacecraft has its largest moment of inertia about an axis near Z, perpendicular to both dish axis and wings, and only that turn is steady with a small wobble (inference: the internal mass split is assumed). A model held to it reproduces the curves less well; its log-likelihood is 18–22 lower. But the flashes speak for it. They were not fitted, and only in this motion do both groups of flashes follow fixed directions of the body: 18 of 22 and 28 of 32 flash exposures, against 9 of 59 and 3 of 54 quiet ones. The difference between the two hangs on a few square metres of small panels that are seen while the dish is edge-on. Their finish is poorly known.
+
+![Corner plot of the reflectances](../plots/12_corner_reflectance.png)
+*Joint posterior of the reflectances. The matte and glossy parts of one surface trade against each other; their sum is better known.*
+
+The five solutions can be watched in the [interactive 3D view](tumbling_3d.html): the spacecraft with its fitted reflectances and shadows on either night, seen from the telescope, from the Sun or along the angular momentum, with observed and modelled light curves running alongside.
 
 ## 8. Where the orbit and the attitude meet
 
-- **Two measurements of one area agree.** The orbit fit gives Cr·A = 56–62 m² (area-to-mass ratio times a mass of 3,300–3,660 kg). The tumbling model, averaged over its rotation, shows the Sun 57–59 m². A reflection coefficient near 1.0–1.1 joins them (this work).
+- **Two measurements of one area agree.** The orbit fit gives Cr·A = 56–62 m² (area-to-mass ratio times a mass of 3,300–3,660 kg). The five solutions show the Sun 56–62 m² on 2026-12-19 (this work).
+- **Sunlight could change the spin, but the model does not show how.** The faster rotation needs a mean torque of 2.2·10⁻⁵ N m along the angular momentum, about 5 % of the published peak of the radiation torque. The model body receives at most a seventh of that along its axis. Gravity at the perigee of 2026-12-22 averages out over each rotation. The cause is open.
+- **The axis itself moves.** In the model, sunlight turns the angular momentum by 0.1–0.3° a day. Over a year that can be tens of degrees, so the 11–13 % lower radiation pressure of 2026 cannot be tested with a fixed axis.
 - **The 2029 question is an attitude question.** Section 5 shows that a 5–18 % lower radiation pressure sends the 2029 perigee into the atmosphere's reach. The sunlit area of a dish that flips end over end depends on where its angular momentum points relative to the Sun.
-- **But the model does not yet explain 2026.** If the angular momentum had kept its direction all year, the best solutions would have shown the Sun the same area to ±3 %, not the 11–13 % less that the year-long fit wants. Either the angular momentum moved, under gravity-gradient torque at the 8,500-km perigees or radiation torque on the dish, or the year-long fit is absorbing something else. This is open.
 
 ## 9. What remains open, limits and method
 
 **Open**
-- The direction of the angular momentum: needs a second light curve at another geometry.
+- The sense of rotation, the declination of the axis and the turning axis in the body: a third night with a different Sun–spacecraft–observer plane would separate the solutions.
+- What sped up the rotation between 12-19 and 12-25.
 - Why no constant radiation-pressure coefficient fits 2026.
 - The area-to-mass ratio in 2027–28, which decides whether 2029 can bring re-entry.
 - Where the escaping orbits go: their return from solar orbit was not followed.
@@ -164,9 +175,9 @@ The fitted motion can be watched in the [interactive 3D view](tumbling_3d.html):
 **Limits**
 - History before 2026 is Bill Gray's orbit, re-evaluated but not re-fitted.
 - Radiation pressure in the prediction is a constant coefficient per orbit; no atmospheric drag; gravity field to degree 4.
-- The tumbling model rests on one night, 20-s exposures on a 108-s rotation, matte surfaces and assumed dimensions.
+- The tumbling model rests on two nights. The inertia tensor, the back of the wings and the final antenna pointing are not published. The quoted ranges hold within each solution and assume the shape model is right.
 - Shares of outcomes are counts in one ensemble of 305 orbits (±3 points) under these models.
 
-**Method in one paragraph.** Orbits were fitted by least squares with weights of 0.5″ and 1 s of timing per position. The year 2026 was integrated with a precise model, the ensemble with a compiled one that agrees with it to 15 km after two years. The light-curve model was searched with differential evolution, the albedos solved linearly inside each trial.
+**Method in one paragraph.** Orbits were fitted by least squares with weights of 0.5″ and 1 s of timing per position. The year 2026 was integrated with a precise model, the ensemble with a compiled one that agrees with it to 15 km after two years. The light-curve model was searched from several thousand starting points and sampled with Markov chains; model error that repeats from turn to turn is part of the noise, and simulated data with a known answer were recovered.
 
 *Data: MPC / NEOCP astrometry, Bill Gray / Project Pluto orbit solutions, JPL DE440. Figures and analysis: Mickey.*

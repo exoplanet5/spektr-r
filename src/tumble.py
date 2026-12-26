@@ -240,7 +240,7 @@ def load_photometry(csv="photometry/measurements.csv", nsub=11):
     dist = np.linalg.norm(ro, axis=1); rsun = np.linalg.norm(rs, axis=1)
     O = ro / dist[:, None]; S = rs / rsun[:, None]
     tl = t - dist / 299792.458 + dist[0] / 299792.458          # light-time corrected (relative) time at the object
-    mag = d.mag.values + 5 * np.log10(rsun / 149597870.7)      # to 1 AU from the Sun (0.000 here)
+    mag = d.mag.values - 5 * np.log10(rsun / 149597870.7)      # to 1 AU from the Sun (+0.035 mag here; the sign was wrong before 2026-12-26)
     flux = 10 ** (-0.4 * (mag - MAG_SUN)) * math.pi * (dist * 1e3) ** 2
     err = np.hypot(flux * d.mag_err.values * 0.921, 0.02 * flux)
     good = (d.mag_err.values < 0.15) & (~d.blended.values)
